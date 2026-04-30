@@ -1,0 +1,114 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "API de Piratas",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/users": {
+      "get": {
+        "summary": "Lista todos os piratas",
+        "responses": {
+          "200": {
+            "description": "Lista de piratas",
+            "schema": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/Pirata" }
+            }
+          },
+          "500": {
+            "description": "Erro interno do servidor"
+          }
+        }
+      },
+      "post": {
+        "summary": "Cria um novo pirata",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": { "$ref": "#/definitions/PirataCreate" }
+          }
+        ],
+        "responses": {
+          "201": { "description": "Pirata criado com sucesso" },
+          "400": { "description": "Dados inválidos ou tripulação já existente" },
+          "500": { "description": "Erro interno do servidor" }
+        }
+      }
+    },
+    "/users/{id}": {
+      "put": {
+        "summary": "Atualiza um pirata pelo ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID do pirata"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "nome": { "type": "string" },
+                "tripulação": { "type": "string" },
+                "recompensa": { "type": "number" }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Pirata atualizado com sucesso" },
+          "400": { "description": "Dados inválidos ou tripulação já existente" },
+          "404": { "description": "Pirata não encontrado" },
+          "500": { "description": "Erro interno do servidor" }
+        }
+      },
+      "delete": {
+        "summary": "Deleta um pirata pelo ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID do pirata"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Pirata deletado com sucesso" },
+          "404": { "description": "Pirata não encontrado" },
+          "500": { "description": "Erro interno do servidor" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Pirata": {
+      "type": "object",
+      "properties": {
+        "_id": { "type": "string" },
+        "nome": { "type": "string" },
+        "tripulação": { "type": "string" },
+        "recompensa": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "PirataCreate": {
+      "type": "object",
+      "required": ["nome", "tripulação", "recompensa"],
+      "properties": {
+        "nome": { "type": "string" },
+        "tripulação": { "type": "string" },
+        "recompensa": { "type": "number" }
+      }
+    }
+  }
+}
